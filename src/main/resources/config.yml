@@ -1,0 +1,82 @@
+# Все тексты в формате MiniMessage: https://docs.advntr.dev/minimessage/
+crown:
+  name: "<gold><bold>Корона Владыки"
+  lore:
+    - "<gray>Единственная на всём сервере."
+    - "<yellow>Надень: Сила I, Скорость I, /crownkit"
+    - "<red>Выпадает при смерти владельца"
+  prefix: "<gold>[Король] </gold>"
+
+combat:
+  tag-seconds: 15        # сколько длится «режим боя» после удара
+  include-mobs: false    # считать ли боем урон от мобов
+
+kit:
+  cooldown-hours: 24
+  global-cooldown: false # true = один кулдаун на всех (нельзя фармить, передавая корону)
+  items:                 # МАТЕРИАЛ КОЛИЧЕСТВО
+    - "GOLDEN_APPLE 4"
+    - "DIAMOND 8"
+    - "EXPERIENCE_BOTTLE 32"
+    - "COOKED_BEEF 32"
+
+ability:                   # «Гнев Владыки»
+  shift-right-click: true  # false = только команда /crownability
+  cooldown-seconds: 60
+  radius: 6
+  damage: 6                # 6 = 3 сердца до учёта брони
+  knockback: 1.4
+  effect-seconds: 3        # слепота и замедление
+  slowness-level: 2
+  show-countdown: true     # отсчёт в ActionBar
+
+event:
+  schedule:
+    enabled: false             # по умолчанию только ручной запуск
+    day: SATURDAY
+    time: "19:00"                # время появления алтаря (анонс раньше)
+    timezone: "Europe/Vilnius"
+  announce-minutes: 15
+  world: world
+  location:
+    center-x: 0
+    center-z: 0
+    min-radius: 200
+    max-radius: 3000     # дополнительно ограничено границей мира
+    border-margin: 32
+  activation-radius: 32  # охрана появляется, когда игрок подошёл так близко
+  leash-radius: 24       # дальше этого мобов возвращает к алтарю
+  altar:
+    base: POLISHED_BLACKSTONE_BRICKS
+    pillar: GOLD_BLOCK
+    restore-seconds: 60  # через сколько убрать алтарь после победы
+  waves:                 # волны идут по порядку, затем босс
+    - {type: ZOMBIE, count: 8, health: 30}
+    - {type: SKELETON, count: 8, health: 30}
+    - {type: VINDICATOR, count: 5, health: 40}
+  boss:
+    type: WITHER_SKELETON
+    name: "<dark_red><bold>Страж Венца"
+    health: 400          # ванильный максимум атрибута: 1024
+    damage: 10
+    speed: 0.28
+    scale: 1.6
+    weapon: NETHERITE_AXE
+
+messages:
+  ability-cooldown: "<red>Гнев Владыки: <seconds> сек."
+  ability-ready: "<gold>Гнев Владыки готов!"
+  announce: "<gold>⚔ Охота за Венецом! <yellow>Через <minutes> мин. алтарь появится на <white>X: <x> Y: <y> Z: <z>"
+  spawned: "<gold>⚔ Алтарь Венца явился! <gray>Победите охрану."
+  wave: "<red>Волна <number> из <total>!"
+  boss-spawn: "<dark_red>Страж Венца пробудился!"
+  released: "<gold>Страж пал! Корона лежит у алтаря."
+  picked-up: "<gold><player> поднял Корону Владыки!"
+  dropped: "<yellow>Корона Владыки упала на землю!"
+  stopped: "<gray>Ивент «Охота за Венецом» остановлен."
+  no-location: "<red>Не удалось найти место для алтаря, ивент отменён."
+  peaceful: "<red>Мир в мирной сложности, ивент отменён."
+  cannot-store: "<red>Корону нельзя спрятать!"
+  kit-not-wearing: "<red>Наденьте Корону Владыки."
+  kit-cooldown: "<red>Набор будет доступен через <time>."
+  kit-given: "<green>Вы получили королевский набор."

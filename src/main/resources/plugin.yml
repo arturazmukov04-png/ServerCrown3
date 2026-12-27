@@ -1,0 +1,25 @@
+name: ServerCrown
+version: 1.0.0
+main: dev.servercrown.CrownPlugin
+api-version: '1.21'
+softdepend: [PlaceholderAPI, LuckPerms]
+commands:
+  crownkit:
+    description: Королевский набор
+  crownability:
+    description: Гнев Владыки
+  crownevent:
+    description: Управление ивентом «Охота за Венецом»
+    usage: /crownevent <start [now]|stop|status>
+    permission: servercrown.admin
+  crown:
+    description: Управление Короной Владыки
+    usage: /crown <info|give <ник>|remove>
+    permission: servercrown.admin
+permissions:
+  servercrown.admin:
+    default: op
+  servercrown.ability:
+    default: true
+  servercrown.kit:
+    default: true
